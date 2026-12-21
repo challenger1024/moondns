@@ -1,0 +1,39 @@
+///|
+test "name constructor copies caller labels" {
+  let source = [b"example"]
+  let name = Name::from_labels(source).unwrap()
+  source[0] = b"invalid"
+  assert_eq(name.encode(), b"\x07example\x00")
+}
+
+///|
+test "name accessor returns a copy" {
+  let name = Name::from_labels([b"example"]).unwrap()
+  let labels = name.labels()
+  labels[0] = b"invalid"
+  assert_eq(name.encode(), b"\x07example\x00")
+}
+
+///|
+test "decoder accepts a name followed by another field" {
+  let packet = b"\x03api\x07example\x00\x00\x01"
+  let (name, next) = decode_name(packet, 0).unwrap()
+  assert_eq(name.encode(), b"\x03api\x07example\x00")
+  assert_eq(packet[next:], b"\x00\x01")
+}
+
+///|
+test "decoder rejects overlong names and offsets" {
+  let too_long = b"\x3f" +
+    Bytes::make(63, b'a') +
+    b"\x3f" +
+    Bytes::make(63, b'b') +
+    b"\x3f" +
+    Bytes::make(63, b'c') +
+    b"\x3e" +
+    Bytes::make(62, b'd') +
+    b"\x00"
+  assert_true(decode_name(too_long, 0) is None)
+  assert_true(decode_name(b"\x00", -1) is None)
+  assert_true(decode_name(b"\x00", 1) is None)
+}

@@ -1,0 +1,20 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "challenger1024/moondns/proto"
+
+// Values
+pub fn decode_name(Bytes, Int32) -> (Name, Int32)?
+
+// Errors
+
+// Types and methods
+pub struct Name {
+  // private fields
+}
+pub fn Name::encode(Self) -> Bytes
+pub fn Name::from_labels(Array[Bytes]) -> Self?
+pub fn Name::labels(Self) -> Array[Bytes]
+pub fn Name::to_wire(Self) -> Bytes
+
+// Type aliases
+
+// Traits

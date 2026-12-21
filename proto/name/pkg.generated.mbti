@@ -1,0 +1,20 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "challenger1024/moondns/proto/name"
+
+// Values
+
+// Errors
+pub suberror NameError {
+  InvalidName
+}
+
+// Types and methods
+pub struct DnsName {
+  // private fields
+}
+pub fn DnsName::from_labels(Array[Bytes]) -> Self raise NameError
+pub fn DnsName::to_wire(Self) -> Bytes
+
+// Type aliases
+
+// Traits
