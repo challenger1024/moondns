@@ -22,3 +22,7 @@ Experimental implementations, historical audits, and hackathon application mater
 ## Development
 
 The repository is licensed under Apache-2.0. See [contributing](CONTRIBUTING.md), [security](SECURITY.md), [architecture](docs/architecture.md), and [roadmap](docs/roadmap.md).
+
+## Example
+
+See [examples/name_codec.md](examples/name_codec.md) for a complete wire-name round trip.
