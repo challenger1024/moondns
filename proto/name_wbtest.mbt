@@ -37,3 +37,9 @@ test "decoder rejects overlong names and offsets" {
   assert_true(decode_name(b"\x00", -1) is None)
   assert_true(decode_name(b"\x00", 1) is None)
 }
+
+///|
+test "root name is the shortest valid name" {
+  let root = Name::from_labels([]).unwrap()
+  assert_eq(root.encode(), b"\x00")
+}
