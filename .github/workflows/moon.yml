@@ -1,0 +1,12 @@
+name: MoonBit checks
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: moonbitlang/setup-moonbit@v0.1
+      - run: moon check
+      - run: moon test
