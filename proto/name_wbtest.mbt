@@ -43,3 +43,11 @@ test "root name is the shortest valid name" {
   let root = Name::from_labels([]).unwrap()
   assert_eq(root.encode(), b"\x00")
 }
+
+///|
+test "decoder preserves nonzero offset" {
+  let packet = b"\xff\x03api\x00"
+  let (name, next) = decode_name(packet, 1).unwrap()
+  assert_eq(name.encode(), b"\x03api\x00")
+  assert_eq(next, 6)
+}
