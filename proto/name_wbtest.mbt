@@ -51,3 +51,9 @@ test "decoder preserves nonzero offset" {
   assert_eq(name.encode(), b"\x03api\x00")
   assert_eq(next, 6)
 }
+
+///|
+test "decoder rejects reserved label prefixes" {
+  assert_true(decode_name(b"\x40\x00", 0) is None)
+  assert_true(decode_name(b"\x80\x00", 0) is None)
+}
